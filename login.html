@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Masuk & Daftar — KIRA Store</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Remix Icon CDN -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        color-scheme: dark light;
+      }
+      html, body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+      /* soft glass card */
+      .glass {
+        @apply bg-white/70 backdrop-blur-xl shadow-2xl border border-white/40 dark:bg-neutral-900/70 dark:border-white/10;
+      }
+      .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 font-semibold shadow-lg active:scale-[.98] transition;
+      }
+      .btn-primary { @apply bg-black text-white hover:bg-neutral-800; }
+      .btn-outline { @apply bg-transparent border border-black/10 hover:bg-black/5 dark:border-white/10; }
+      .field {
+        @apply relative flex items-center gap-3 rounded-2xl border border-black/10 dark:border-white/10 bg-white/60 dark:bg-neutral-900/60 px-4 py-3 focus-within:ring-2 focus-within:ring-black/10 dark:focus-within:ring-white/10;
+      }
+      .field input { @apply w-full bg-transparent outline-none placeholder:text-neutral-400; }
+      .tab { @apply cursor-pointer rounded-xl px-4 py-2 text-sm font-medium transition; }
+      .tab-active { @apply bg-black text-white shadow; }
+    </style>
+  </head>
+
+  <body class="min-h-screen bg-gradient-to-br from-indigo-100 via-white to-teal-100 dark:from-neutral-950 dark:via-neutral-950 dark:to-neutral-900">
+    <main class="grid min-h-screen place-items-center p-4">
+      <section class="glass w-full max-w-xl rounded-3xl p-6 sm:p-8">
+        <!-- Header / Brand -->
+        <header class="mb-6 flex items-center gap-4">
+          <div class="grid h-12 w-12 place-items-center rounded-2xl bg-black text-white shadow-xl">
+            <i class="ri-store-2-line text-2xl"></i>
+          </div>
+          <div>
+            <h1 class="text-xl font-extrabold leading-tight sm:text-2xl">KIRA Store</h1>
+            <p class="text-sm text-neutral-500 dark:text-neutral-400">Masuk untuk melanjutkan belanja</p>
+          </div>
+        </header>
+
+        <!-- Tabs -->
+        <div class="mb-6 flex items-center gap-2">
+          <button id="tab-login" class="tab tab-active"><i class="ri-login-circle-line mr-1"></i>Masuk</button>
+          <button id="tab-register" class="tab"><i class="ri-user-add-line mr-1"></i>Daftar</button>
+        </div>
+
+        <!-- Alert -->
+        <div id="alert" class="mb-4 hidden rounded-2xl border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300">
+          <div class="flex items-start gap-2"><i class="ri-error-warning-line mt-0.5"></i><span id="alert-text">Terjadi kesalahan.</span></div>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="form-login" class="space-y-4" novalidate>
+          <div class="field" data-field>
+            <i class="ri-at-line text-lg text-neutral-500"></i>
+            <input id="login-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email" required />
+          </div>
+          <div class="field" data-field>
+            <i class="ri-lock-2-line text-lg text-neutral-500"></i>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Kata sandi" required minlength="6" />
+            <button type="button" class="absolute right-3" data-toggle-password="login-password" aria-label="Tampilkan kata sandi"><i class="ri-eye-line"></i></button>
+          </div>
+
+          <div class="flex items-center justify-between text-sm">
+            <label class="inline-flex items-center gap-2 select-none">
+              <input id="remember" type="checkbox" class="h-4 w-4 rounded border-neutral-300 text-black focus:ring-black" />
+              Ingat saya
+            </label>
+            <a href="#" class="inline-flex items-center gap-1 text-neutral-600 hover:underline dark:text-neutral-300"><i class="ri-question-line"></i>Lupa sandi?</a>
+          </div>
+
+          <button class="btn btn-primary w-full" type="submit">
+            <i class="ri-login-box-line"></i>
+            <span>Masuk</span>
+          </button>
+
+          <div class="relative py-2 text-center text-xs text-neutral-500">
+            <span class="bg-white/70 px-3 dark:bg-neutral-900/70">atau</span>
+            <div class="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-neutral-200 dark:bg-neutral-800"></div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <button type="button" class="btn btn-outline w-full" aria-label="Masuk dengan Google">
+              <i class="ri-google-fill"></i> Google
+            </button>
+            <button type="button" class="btn btn-outline w-full" aria-label="Masuk dengan Facebook">
+              <i class="ri-facebook-fill"></i> Facebook
+            </button>
+            <button type="button" class="btn btn-outline w-full" aria-label="Masuk dengan Apple">
+              <i class="ri-apple-fill"></i> Apple
+            </button>
+          </div>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="form-register" class="hidden space-y-4" novalidate>
+          <div class="field" data-field>
+            <i class="ri-user-3-line text-lg text-neutral-500"></i>
+            <input id="reg-username" name="username" type="text" autocomplete="username" placeholder="Username" required minlength="3" />
+          </div>
+          <div class="field" data-field>
+            <i class="ri-at-line text-lg text-neutral-500"></i>
+            <input id="reg-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email" required />
+          </div>
+          <div class="field" data-field>
+            <i class="ri-lock-2-line text-lg text-neutral-500"></i>
+            <input id="reg-password" name="password" type="password" autocomplete="new-password" placeholder="Kata sandi (min 6)" required minlength="6" />
+            <button type="button" class="absolute right-3" data-toggle-password="reg-password" aria-label="Tampilkan kata sandi"><i class="ri-eye-line"></i></button>
+          </div>
+          <div class="field" data-field>
+            <i class="ri-shield-keyhole-line text-lg text-neutral-500"></i>
+            <input id="reg-confirm" name="confirm" type="password" autocomplete="new-password" placeholder="Ulangi kata sandi" required minlength="6" />
+            <button type="button" class="absolute right-3" data-toggle-password="reg-confirm" aria-label="Tampilkan kata sandi"><i class="ri-eye-line"></i></button>
+          </div>
+
+          <p class="text-xs text-neutral-500">Dengan mendaftar, Anda menyetujui <a href="#" class="underline">Syarat</a> & <a href="#" class="underline">Kebijakan</a>.</p>
+
+          <button class="btn btn-primary w-full" type="submit">
+            <i class="ri-user-add-line"></i>
+            <span>Buat akun</span>
+          </button>
+        </form>
+
+        <!-- Footer helper -->
+        <footer class="mt-6 text-center text-sm text-neutral-500 dark:text-neutral-400">
+          <span class="inline-flex items-center gap-1"><i class="ri-shield-check-line"></i> Keamanan: kata sandi dienkripsi di server.</span>
+        </footer>
+      </section>
+
+      <!-- Tiny toast -->
+      <div id="toast" class="pointer-events-none fixed inset-x-0 bottom-6 z-50 grid place-items-center px-4">
+        <div id="toast-el" class="hidden rounded-2xl bg-black px-4 py-2 text-sm text-white shadow-xl">Menyimpan…</div>
+      </div>
+    </main>
+
+    <script>
+      // ===== Utilities =====
+      const $ = (sel, root = document) => root.querySelector(sel);
+      const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+      const show = (el) => el?.classList.remove('hidden');
+      const hide = (el) => el?.classList.add('hidden');
+
+      const alertEl = $('#alert');
+      const alertText = $('#alert-text');
+      function notifyError(msg) {
+        alertText.textContent = msg || 'Terjadi kesalahan.';
+        show(alertEl);
+      }
+      function clearError() { hide(alertEl); }
+
+      const toastEl = $('#toast-el');
+      let toastTimer;
+      function toast(msg, dur = 1500) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.add('hidden'), dur);
+      }
+
+      // ===== Tabs (Login / Register) =====
+      const tabLogin = $('#tab-login');
+      const tabRegister = $('#tab-register');
+      const formLogin = $('#form-login');
+      const formRegister = $('#form-register');
+
+      function setTab(tab) {
+        clearError();
+        if (tab === 'login') {
+          tabLogin.classList.add('tab-active');
+          tabRegister.classList.remove('tab-active');
+          hide(formRegister); show(formLogin);
+        } else {
+          tabRegister.classList.add('tab-active');
+          tabLogin.classList.remove('tab-active');
+          hide(formLogin); show(formRegister);
+        }
+      }
+      tabLogin.addEventListener('click', () => setTab('login'));
+      tabRegister.addEventListener('click', () => setTab('register'));
+
+      // ===== Show/Hide password =====
+      $$('[data-toggle-password]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-toggle-password');
+          const input = document.getElementById(id);
+          if (!input) return;
+          input.type = input.type === 'password' ? 'text' : 'password';
+          const icon = btn.querySelector('i');
+          if (icon) icon.className = input.type === 'password' ? 'ri-eye-line' : 'ri-eye-off-line';
+        });
+      });
+
+      // ===== Helpers =====
+      async function postJSON(url, data) {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+          credentials: 'include', // untuk sesi/cookie Express
+        });
+        const text = await res.text();
+        let json;
+        try { json = JSON.parse(text); } catch { json = { ok: res.ok, message: text || res.statusText }; }
+        if (!res.ok) throw new Error(json.message || 'Permintaan gagal');
+        return json;
+      }
+
+      // ===== Submit: Login =====
+      formLogin.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearError();
+        const email = $('#login-email').value.trim();
+        const password = $('#login-password').value;
+        if (!email || !password) return notifyError('Isi email & kata sandi.');
+        try {
+          toast('Masuk…');
+          const data = await postJSON('/login', { email, password, remember: $('#remember').checked });
+          toast('Berhasil masuk');
+          // contoh respon backend: { ok: true, redirect: '/profil.html' }
+          const go = data.redirect || '/profil.html';
+          window.location.href = go;
+        } catch (err) {
+          notifyError(err.message || 'Login gagal.');
+        }
+      });
+
+      // ===== Submit: Register =====
+      formRegister.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearError();
+        const username = $('#reg-username').value.trim();
+        const email = $('#reg-email').value.trim();
+        const password = $('#reg-password').value;
+        const confirm = $('#reg-confirm').value;
+        if (!username || !email || !password) return notifyError('Lengkapi semua kolom.');
+        if (password.length < 6) return notifyError('Kata sandi minimal 6 karakter.');
+        if (password !== confirm) return notifyError('Kata sandi tidak sama.');
+        try {
+          toast('Mendaftar…');
+          const data = await postJSON('/register', { username, email, password });
+          toast('Akun dibuat');
+          // Setelah daftar, bisa langsung login atau redirect
+          const go = data.redirect || '/profil.html';
+          window.location.href = go;
+        } catch (err) {
+          notifyError(err.message || 'Pendaftaran gagal.');
+        }
+      });
+
+      // ===== Optional: Buka tab dari hash (#register) =====
+      if (location.hash === '#register') setTab('register');
+
+    </script>
+  </body>
+</html>
